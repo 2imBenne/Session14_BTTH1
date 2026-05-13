@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::section})}">
+<head>
+    <title>Transaction Logs</title>
+</head>
+<body>
+    <section>
+        <div class="card p-4">
+            <h3>Transaction History</h3>
+            <table class="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>From ID</th>
+                        <th>To ID</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="log : ${logs}">
+                        <td th:text="${#temporals.format(log.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                        <td th:text="${log.fromAccountId}"></td>
+                        <td th:text="${log.toAccountId}"></td>
+                        <td th:text="${log.amount} + ' $'"></td>
+                        <td>
+                            <span th:class="${log.status == T(com.session14_btth1.entity.TransactionLog.TransactionStatus).SUCCESS ? 'badge bg-success' : 'badge bg-danger'}"
+                                  th:text="${log.status}"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>
